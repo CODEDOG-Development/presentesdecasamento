@@ -117,7 +117,7 @@ const PRESENTES = [
     id: "warframe",
     titulo: "Liberação para o Ivan jogar Warframe durante a lua de mel",
     texto: "Uma contribuição para negociar algumas horinhas de paz gamer. O valor não garante que a Tai não vá reclamar.",
-    valor: 1500,
+    valor: 1000,
     imagem: "img/presentes/15-warframe.jpg",
   },
   {
