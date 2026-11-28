@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Presentes dos Noivos · Ivan & Tai</title>
+  <meta name="description" content="Escolha um presente para o Ivan e a Tai e contribua via Pix.">
+
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Arabescos azuis dos cantos. São só decoração, por isso
+       alt="" e aria-hidden: o leitor de tela ignora. -->
+  <img class="canto canto--sup-esq" src="img/ornamentos/canto-superior.png" alt="" aria-hidden="true">
+  <img class="canto canto--sup-dir" src="img/ornamentos/canto-superior.png" alt="" aria-hidden="true">
+  <img class="canto canto--inf-esq" src="img/ornamentos/canto-inferior.png" alt="" aria-hidden="true">
+  <img class="canto canto--inf-dir" src="img/ornamentos/canto-inferior.png" alt="" aria-hidden="true">
+
+  <header class="topo">
+    <img class="topo__aliancas" src="img/ornamentos/aliancas.png" alt="" aria-hidden="true">
+    <h1 class="topo__titulo">Lista de Presentes dos Noivos</h1>
+    <img class="topo__divisor" src="img/ornamentos/divisor.png" alt="" aria-hidden="true">
+    <p class="topo__dica">Escolha um presente e toque nele para presentear via Pix 💛</p>
+  </header>
+
+  <main>
+    <!-- Os cartões NÃO estão escritos aqui: o js/lista.js cria um
+         para cada item do js/presentes.js. Assim, adicionar um
+         presente novo = adicionar um objeto lá, sem mexer no HTML. -->
+    <section class="lista" id="lista" aria-label="Presentes"></section>
+  </main>
+
+  <!-- Ordem importa: primeiro os dados, depois quem usa os dados. -->
+  <script src="js/presentes.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+/* =========================================================
+   style.css — Visual fiel ao catálogo feito no Canva
+   ---------------------------------------------------------
+   Organização:
+   1. Variáveis (cores e fontes tiradas do PDF)
+   2. Base
+   3. Arabescos dos cantos
+   4. Topo (alianças + título + divisor)
+   5. Grade de cartões
+   6. Cartão
+   7. Página do Pix
+   8. Responsivo
+   9. Animação de entrada
+   ========================================================= */
+
+/* ---------- 0. Fontes (salvas na pasta fonts/) ----------
+   O Canva usou fontes pagas (New Icon Script, Quincy CF e
+   The Seasons). Usamos as gratuitas mais parecidas, todas com
+   licença livre (SIL OFL). Ficam no próprio projeto, então o
+   site não depende do Google Fonts para ficar bonito.
+   font-display: swap → mostra o texto na hora com uma fonte
+   reserva e troca assim que a fonte bonita terminar de baixar. */
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../fonts/great-vibes-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ---------- 1. Variáveis ---------- */
+:root {
+  --bege: #f6f2ec;          /* fundo da página (medido no PDF) */
+  --cartao: #e0e4e2;        /* cinza-esverdeado dos cartões */
+  --borda: #111111;         /* contorno preto dos cartões */
+  --dourado: #937319;       /* título manuscrito */
+  --dourado-claro: #ab8f4a; /* alianças */
+  --azul: #6788a7;          /* arabescos */
+  --texto: #1f1f1d;
+
+  --fonte-script: "Great Vibes", cursive;
+  --fonte-texto: "Lora", Georgia, serif;
+  --fonte-preco: "Cormorant Garamond", Georgia, serif;
+
+  --raio: 18px;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding e borda entram na largura: layout previsível */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;     /* referência para os cantos (position: absolute) */
+  overflow-x: hidden;
+  background: var(--bege);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 3. Arabescos dos cantos ---------- */
+/* Temos só 2 imagens (canto de cima e de baixo, lado esquerdo).
+   O lado direito é a mesma imagem espelhada com scaleX(-1). */
+.canto {
+  position: absolute;
+  width: clamp(90px, 19vw, 230px);
+  pointer-events: none;   /* não atrapalha cliques nos cartões */
+  user-select: none;
+  z-index: 0;
+}
+.canto--sup-esq { top: 10px; left: 10px; }
+.canto--sup-dir { top: 10px; right: 10px; transform: scaleX(-1); }
+.canto--inf-esq { bottom: 10px; left: 10px; }
+.canto--inf-dir { bottom: 10px; right: 10px; transform: scaleX(-1); }
+
+/* ---------- 4. Topo ---------- */
+.topo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(56px, 9vw, 90px) 20px 0;
+}
+
+.topo__aliancas {
+  width: clamp(130px, 22vw, 230px);
+}
+
+.topo__titulo {
+  margin: clamp(18px, 4vw, 40px) 0 clamp(12px, 3vw, 28px);
+  font-family: var(--fonte-script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 7.4vw, 4.6rem);
+  line-height: 1.1;
+  word-spacing: 0.12em;     /* a Great Vibes junta muito as palavras */
+  color: var(--dourado);
+}
+
+.topo__divisor {
+  width: clamp(150px, 22vw, 230px);
+}
+
+.topo__dica {
+  margin: 22px 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--azul);
+}
+
+/* ---------- 5. Grade de cartões ---------- */
+.lista {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: clamp(40px, 7vw, 80px) auto 0;
+  padding: 0 clamp(16px, 5vw, 40px) clamp(160px, 22vw, 260px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(12px, 2vw, 18px);
+  row-gap: clamp(28px, 4.5vw, 44px); /* no PDF o espaço vertical é maior que o horizontal */
+}
+
+/* ---------- 6. Cartão ---------- */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  background: var(--cartao);
+  border: 3px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 7px 7px 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efeito ao passar o mouse / navegar com Tab (só em cartões clicáveis) */
+a.cartao:hover,
+a.cartao:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.14);
+}
+a.cartao:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.cartao__foto {
+  width: 100%;
+  aspect-ratio: 365 / 322;   /* mesma proporção das fotos no PDF */
+  object-fit: cover;          /* preenche sem distorcer (corta as sobras) */
+  border-radius: calc(var(--raio) - 4px);
+  background: #d4d8d6;        /* cor enquanto a foto carrega */
+}
+
+.cartao__titulo {
+  margin: 18px 10px 4px;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: clamp(0.82rem, 1.45vw, 0.98rem);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;  /* o texto fica normal no JS; o CSS deixa em caixa alta */
+  text-align: center;
+}
+
+.cartao__texto {
+  flex: 1;                    /* empurra o preço para o rodapé do cartão */
+  margin: 4px 0 0;
+  padding: 0 12px;
+  font-size: clamp(0.8rem, 1.3vw, 0.88rem);
+  line-height: 1.6;
+}
+
+.cartao__preco {
+  margin: 4px 0 0;
+  padding: 0 10px;
+  font-family: var(--fonte-preco);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: lining-nums; /* números "retos", como no PDF */
+}
+
+/* ---------- 7. Página do Pix ---------- */
+.topo--compacto .topo__titulo {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.pix {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: clamp(32px, 5vw, 56px) auto 0;
+  padding: 0 clamp(16px, 5vw, 40px) clamp(160px, 22vw, 260px);
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  gap: clamp(20px, 4vw, 40px);
+  align-items: start;
+}
+
+.pix__pagamento {
+  background: #fffdf9;
+  border: 3px solid var(--borda);
+  border-radius: var(--raio);
+  padding: clamp(20px, 3.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pix__titulo {
+  margin: 0;
+  font-family: var(--fonte-script);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  color: var(--dourado);
+  text-align: center;
+}
+
+.pix__qr {
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 10px;
+  background: #fff;
+  border: 2px solid var(--cartao);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.pix__qr svg,
+.pix__qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Estado "QR Code em breve" (antes de configurar o config-pix.js) */
+.pix__qr--vazio {
+  border: 2px dashed var(--azul);
+  background: var(--bege);
+  text-align: center;
+  font-family: var(--fonte-script);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--azul);
+}
+
+.pix__campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pix__linha {
+  display: flex;
+  gap: 8px;
+}
+
+.pix__linha input {
+  flex: 1;
+  min-width: 0;               /* deixa o input encolher no celular */
+  padding: 10px 12px;
+  border: 2px solid var(--cartao);
+  border-radius: 10px;
+  background: var(--bege);
+  font: 0.85rem/1.2 ui-monospace, Consolas, monospace;
+  color: var(--texto);
+  text-overflow: ellipsis;
+}
+
+.botao {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  background: var(--borda);
+  color: var(--bege);
+  font: 700 0.85rem var(--fonte-texto);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.botao:hover { background: var(--dourado); border-color: var(--dourado); }
+.botao--claro { background: transparent; color: var(--borda); }
+.botao--claro:hover { color: var(--bege); }
+.botao:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.pix__passos {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.pix__aviso {
+  min-height: 1.2em;
+  margin: -6px 0 0;
+  font-size: 0.85rem;
+  color: var(--dourado);
+  text-align: center;
+}
+
+.pix__voltar {
+  align-self: center;
+  color: var(--azul);
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.pix__voltar:hover { border-bottom-color: var(--azul); }
+
+/* ---------- 8. Responsivo ---------- */
+/* Tablet: 2 colunas */
+@media (max-width: 860px) {
+  .lista { grid-template-columns: repeat(2, 1fr); }
+  .cartao__titulo { font-size: 0.92rem; }
+  .cartao__texto  { font-size: 0.86rem; }
+  .cartao__preco  { font-size: 1.75rem; }
+}
+
+/* Celular: 1 coluna; na página do Pix o pagamento vem PRIMEIRO */
+@media (max-width: 640px) {
+  .pix { grid-template-columns: 1fr; }
+  .pix__presente { order: 2; max-width: 340px; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 540px) {
+  .lista {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    row-gap: 26px;
+  }
+  .topo__dica { font-size: 0.88rem; }
+}
+
+/* ---------- 9. Animação de entrada ---------- */
+/* Só existe se o lista.js adicionou a classe "com-animacao" no body.
+   Sem JavaScript, os cartões continuam visíveis normalmente. */
+.com-animacao .cartao {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease var(--atraso, 0ms),
+              transform 0.6s ease var(--atraso, 0ms),
+              box-shadow 0.25s ease;
+}
+.com-animacao .cartao.visivel {
+  opacity: 1;
+  transform: none;
+}
+.com-animacao a.cartao.visivel:hover,
+.com-animacao a.cartao.visivel:focus-visible {
+  transform: translateY(-5px);
+  transition-delay: 0ms;
+}

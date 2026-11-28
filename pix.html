@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentear via Pix · Ivan & Tai</title>
+  <meta name="robots" content="noindex">
+
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-pix">
+
+  <img class="canto canto--sup-esq" src="img/ornamentos/canto-superior.png" alt="" aria-hidden="true">
+  <img class="canto canto--sup-dir" src="img/ornamentos/canto-superior.png" alt="" aria-hidden="true">
+  <img class="canto canto--inf-esq" src="img/ornamentos/canto-inferior.png" alt="" aria-hidden="true">
+  <img class="canto canto--inf-dir" src="img/ornamentos/canto-inferior.png" alt="" aria-hidden="true">
+
+  <header class="topo topo--compacto">
+    <img class="topo__aliancas" src="img/ornamentos/aliancas.png" alt="" aria-hidden="true">
+    <p class="topo__titulo">Obrigado pelo carinho!</p>
+    <img class="topo__divisor" src="img/ornamentos/divisor.png" alt="" aria-hidden="true">
+  </header>
+
+  <main class="pix" id="pix">
+    <!-- LADO ESQUERDO: o presente escolhido (preenchido pelo pix.js) -->
+    <article class="pix__presente cartao cartao--estatico">
+      <img class="cartao__foto" id="presente-foto" src="" alt="">
+      <h1 class="cartao__titulo" id="presente-titulo">Carregando…</h1>
+      <p class="cartao__texto" id="presente-texto"></p>
+      <p class="cartao__preco" id="presente-preco"></p>
+    </article>
+
+    <!-- LADO DIREITO: o pagamento -->
+    <section class="pix__pagamento" aria-labelledby="pix-titulo">
+      <h2 class="pix__titulo" id="pix-titulo">Presentear via Pix</h2>
+
+      <!-- Caixa do QR Code: o pix.js coloca aqui o QR gerado,
+           a imagem do seu banco ou o aviso de "em breve". -->
+      <div class="pix__qr" id="pix-qr"></div>
+
+      <!-- Pix Copia e Cola (só aparece na Opção A, com chave) -->
+      <div class="pix__campo" id="bloco-copia-cola" hidden>
+        <label for="copia-cola">Pix Copia e Cola</label>
+        <div class="pix__linha">
+          <input id="copia-cola" type="text" readonly>
+          <button class="botao" type="button" data-copiar="copia-cola">Copiar</button>
+        </div>
+      </div>
+
+      <!-- Chave Pix (para quem prefere digitar no app) -->
+      <div class="pix__campo" id="bloco-chave" hidden>
+        <label for="chave-pix">Chave Pix</label>
+        <div class="pix__linha">
+          <input id="chave-pix" type="text" readonly>
+          <button class="botao botao--claro" type="button" data-copiar="chave-pix">Copiar</button>
+        </div>
+      </div>
+
+      <ol class="pix__passos" id="pix-passos">
+        <li>Abra o app do seu banco e entre na área <strong>Pix</strong>.</li>
+        <li>Escolha <strong>Pagar com QR Code</strong> ou <strong>Pix Copia e Cola</strong>.</li>
+        <li>Confira o valor de <strong id="passo-valor">—</strong> e confirme. Pronto! 🥂</li>
+      </ol>
+
+      <!-- role="status": o leitor de tela anuncia "Copiado!" sozinho -->
+      <p class="pix__aviso" id="aviso-copiado" role="status" aria-live="polite"></p>
+
+      <a class="pix__voltar" href="index.html">‹ Voltar para a lista de presentes</a>
+    </section>
+  </main>
+
+  <!-- 1) Biblioteca que desenha o QR Code (MIT, Kazuhiko Arase).
+          Fica salva no projeto: funciona mesmo sem internet/CDN. -->
+  <script src="js/vendor/qrcode.js"></script>
+  <!-- 2) Dados dos presentes  3) Sua configuração  4) Lógica da página -->
+  <script src="js/presentes.js"></script>
+  <script src="js/config-pix.js"></script>
+  <script src="js/pix.js"></script>
+</body>
+</html>
